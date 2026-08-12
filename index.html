@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Viksit Bharat 2047 — Imagine the Future with AI</title>
+  <meta name="description" content="An immersive cinematic journey through India's vision for 2047 — where innovation, humanity, culture, sustainability and peace come together.">
+  <meta name="keywords" content="Viksit Bharat, India 2047, Future of India, AI, Innovation, Sustainability">
+  <meta name="author" content="Viksit Bharat 2047">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🇮🇳</text></svg>">
+</head>
+<body>
+
+  <!-- Preloader -->
+  <div class="preloader" id="preloader">
+    <div class="preloader-text">Viksit Bharat 2047</div>
+    <div class="preloader-bar">
+      <div class="preloader-bar-fill" id="preloaderFill"></div>
+    </div>
+  </div>
+
+  <!-- Cinematic Letterbox Bars -->
+  <div class="letterbox-top"></div>
+  <div class="letterbox-bottom"></div>
+
+  <!-- Progress Bar -->
+  <div class="progress-bar" id="progressBar"></div>
+
+  <!-- Particle Canvas -->
+  <canvas id="particles"></canvas>
+
+  <!-- Scene Navigation Dots -->
+  <nav class="scene-nav" id="sceneNav" aria-label="Scene navigation">
+    <button class="scene-nav-dot active" data-scene="0" aria-label="Opening"><span class="tooltip">The Vision</span></button>
+    <button class="scene-nav-dot" data-scene="1" aria-label="Heritage"><span class="tooltip">Heritage</span></button>
+    <button class="scene-nav-dot" data-scene="2" aria-label="Technology"><span class="tooltip">AI & Technology</span></button>
+    <button class="scene-nav-dot" data-scene="3" aria-label="Healthcare"><span class="tooltip">Healthcare</span></button>
+    <button class="scene-nav-dot" data-scene="4" aria-label="Education"><span class="tooltip">Education</span></button>
+    <button class="scene-nav-dot" data-scene="5" aria-label="Agriculture"><span class="tooltip">Agriculture</span></button>
+    <button class="scene-nav-dot" data-scene="6" aria-label="Green India"><span class="tooltip">Green India</span></button>
+    <button class="scene-nav-dot" data-scene="7" aria-label="Space"><span class="tooltip">Space</span></button>
+    <button class="scene-nav-dot" data-scene="8" aria-label="Economy"><span class="tooltip">Economy</span></button>
+    <button class="scene-nav-dot" data-scene="9" aria-label="Culture"><span class="tooltip">Culture</span></button>
+    <button class="scene-nav-dot" data-scene="10" aria-label="Peace"><span class="tooltip">Global Peace</span></button>
+    <button class="scene-nav-dot" data-scene="11" aria-label="Finale"><span class="tooltip">The Future</span></button>
+    <button class="scene-nav-dot" data-scene="12" aria-label="Final Card"><span class="tooltip">Viksit Bharat</span></button>
+  </nav>
+
+  <!-- ============================================================
+       SCENE 1: OPENING — THE VISION
+       ============================================================ -->
+  <section class="scene scene--opening" id="scene-0" data-scene-index="0">
+    <div class="scene-bg">
+      <img src="images/scene_01_opening_1786365328529.png" alt="Spectacular sunrise over ancient India" loading="eager">
+    </div>
+    <div class="scene-overlay"></div>
+    <div class="scene-accent"></div>
+    <span class="scene-number">Scene 01</span>
+    <div class="scene-content title-screen">
+      <div class="main-title">Viksit Bharat 2047</div>
+      <div class="subtitle">Imagine the Future with AI</div>
+      <div class="scroll-indicator">
+        <span>Begin the Journey</span>
+        <div class="scroll-arrow"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SCENE 2: HERITAGE → FUTURE TRANSFORMATION
+       ============================================================ -->
+  <section class="scene scene--transformation" id="scene-1" data-scene-index="1">
+    <div class="scene-bg">
+      <img src="images/scene_02_transformation_1786365344059.png" alt="India transforms from heritage to future" loading="lazy">
+    </div>
+    <div class="scene-overlay"></div>
+    <div class="scene-accent"></div>
+    <span class="scene-number">Scene 02</span>
+    <div class="scene-content">
+      <div class="scene-label">The Transformation</div>
+      <h1 class="scene-title">From Heritage to Horizon</h1>
+      <p class="scene-description">
+        A powerful cinematic transformation begins. India's ancient heritage — its temples, monuments, and timeless wisdom — seamlessly evolves into a bold new future. The past does not fade; it illuminates the path forward.
+      </p>
+      <div class="scene-quote">
+        "India's greatest strength has always been its ability to carry the wisdom of the past into the possibilities of tomorrow."
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SCENE 3: AI & TECHNOLOGY
+       ============================================================ -->
+  <section class="scene scene--technology" id="scene-2" data-scene-index="2">
+    <div class="scene-bg">
+      <img src="images/scene_03_smart_city_1786365356601.png" alt="Futuristic Indian smart city powered by AI" loading="lazy">
+    </div>
+    <div class="scene-overlay"></div>
+    <div class="scene-accent"></div>
+    <span class="scene-number">Scene 03</span>
+    <div class="scene-content">
+      <div class="scene-label">AI & Technology</div>
+      <h2 class="scene-title">Intelligence for Humanity</h2>
+      <p class="scene-description">
+        Enter a futuristic Indian city where AI quietly powers everyday life. Intelligent infrastructure, autonomous electric transportation, smart homes, green skyscrapers and highly connected communities — all designed to serve people, not replace them.
+      </p>
+      <div class="scene-quote">
+        "AI works with people — helping doctors, teachers, farmers, engineers and entrepreneurs make better decisions."
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SCENE 4: HEALTHCARE
+       ============================================================ -->
+  <section class="scene scene--healthcare" id="scene-3" data-scene-index="3">
+    <div class="scene-bg">
+      <img src="images/scene_04_healthcare_1786365383042.png" alt="AI-powered healthcare for every Indian" loading="lazy">
+    </div>
+    <div class="scene-overlay"></div>
+    <div class="scene-accent"></div>
+    <span class="scene-number">Scene 04</span>
+    <div class="scene-content">
+      <div class="scene-label">Healthcare</div>
+      <h2 class="scene-title">Health for Every Indian</h2>
+      <p class="scene-description">
+        In advanced hospitals, doctors work alongside AI systems and robotic surgery. In remote villages, an elderly woman receives world-class care through AI-powered telemedicine — a specialist from a major city connects with her instantly.
+      </p>
+      <div class="scene-quote">
+        "Geography should never decide the quality of healthcare."
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SCENE 5: EDUCATION
+       ============================================================ -->
+  <section class="scene scene--education" id="scene-4" data-scene-index="4">
+    <div class="scene-bg">
+      <img src="images/scene_05_education_1786365396891.png" alt="Children learning through AI and holographic classrooms" loading="lazy">
+    </div>
+    <div class="scene-overlay"></div>
+    <div class="scene-accent"></div>
+    <span class="scene-number">Scene 05</span>
+    <div class="scene-content">
+      <div class="scene-label">Education</div>
+      <h2 class="scene-title">Every Child Can Dream</h2>
+      <p class="scene-description">
+        Children in villages and cities learn through AI tutors, augmented reality, and holographic classrooms. A rural child explores the universe through immersive learning while another designs a robot using AI. Teachers remain at the heart — now empowered to give every child personalized attention.
+      </p>
+      <div class="scene-quote">
+        "The greatest revolution is not in technology, but in making every child believe they can reach the stars."
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SCENE 6: AGRICULTURE
+       ============================================================ -->
+  <section class="scene scene--agriculture" id="scene-5" data-scene-index="5">
+    <div class="scene-bg">
+      <img src="images/scene_06_agriculture_1786365408176.png" alt="Indian farmer of 2047 with AI-powered agriculture" loading="lazy">
+    </div>
+    <div class="scene-overlay"></div>
+    <div class="scene-accent"></div>
+    <span class="scene-number">Scene 06</span>
+    <div class="scene-content">
+      <div class="scene-label">Agriculture</div>
+      <h2 class="scene-title">The Farmer of 2047</h2>
+      <p class="scene-description">
+        Farmers use AI-powered drones, soil sensors, robotics, satellite intelligence and solar-powered smart irrigation. Crops grow sustainably while water consumption decreases. The farmer looks across a thriving field with pride.
+      </p>
+      <div class="scene-quote">
+        "Technology protects nature while creating prosperity."
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SCENE 7: GREEN INDIA
+       ============================================================ -->
+  <section class="scene scene--green" id="scene-6" data-scene-index="6">
+    <div class="scene-bg">
+      <img src="images/scene_07_green_india_1786365431839.png" alt="India powered by renewable energy" loading="lazy">
+    </div>
+    <div class="scene-overlay"></div>
+    <div class="scene-accent"></div>
+    <span class="scene-number">Scene 07</span>
+    <div class="scene-content">
+      <div class="scene-label">Green India</div>
+      <h2 class="scene-title">Powered by the Sun</h2>
+      <p class="scene-description">
+        Massive solar farms, offshore wind turbines, green hydrogen facilities, electric transportation and carbon-efficient cities. Clean rivers, restored forests and wildlife live alongside modern infrastructure. India's growth and the planet's future move together.
+      </p>
+      <div class="scene-quote">
+        "A nation that grows without destroying is a nation that will endure forever."
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SCENE 8: SPACE & INNOVATION
+       ============================================================ -->
+  <section class="scene scene--space" id="scene-7" data-scene-index="7">
+    <div class="scene-bg">
+      <img src="images/scene_08_space_1786365447874.png" alt="India reaches beyond Earth" loading="lazy">
+    </div>
+    <div class="scene-overlay"></div>
+    <div class="scene-accent"></div>
+    <span class="scene-number">Scene 08</span>
+    <div class="scene-content">
+      <div class="scene-label">Space & Innovation</div>
+      <h2 class="scene-title">India Reaches Beyond Earth</h2>
+      <p class="scene-description">
+        From futuristic research laboratories to rocket launches — Indian scientists, engineers and young innovators develop advanced AI, quantum technology, biotechnology, clean energy and space systems. A powerful spacecraft leaves Earth and travels toward the Moon and Mars.
+      </p>
+      <div class="scene-quote">
+        "India contributes scientific discoveries not only for itself, but for the benefit of all humanity."
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SCENE 9: ECONOMY & PEOPLE
+       ============================================================ -->
+  <section class="scene scene--economy" id="scene-8" data-scene-index="8">
+    <div class="scene-bg">
+      <img src="images/scene_09_economy_1786365463077.png" alt="Prosperity for all Indians" loading="lazy">
+    </div>
+    <div class="scene-overlay"></div>
+    <div class="scene-accent"></div>
+    <span class="scene-number">Scene 09</span>
+    <div class="scene-content">
+      <div class="scene-label">Economy & People</div>
+      <h2 class="scene-title">Prosperity for All</h2>
+      <p class="scene-description">
+        Millions of Indians participate in a highly advanced economy — entrepreneurs building global companies, women leading businesses, skilled workers in advanced manufacturing, farmers connected to global markets, and young innovators creating technologies for the world. Villages, towns and megacities connected by high-speed rail and digital infrastructure.
+      </p>
+      <div class="scene-quote">
+        "The future is prosperous because opportunity reaches everyone."
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SCENE 10: INDIA'S CULTURE
+       ============================================================ -->
+  <section class="scene scene--culture" id="scene-9" data-scene-index="9">
+    <div class="scene-bg">
+      <img src="images/scene_10_culture_1786365503509.png" alt="India's diverse culture alongside futuristic cities" loading="lazy">
+    </div>
+    <div class="scene-overlay"></div>
+    <div class="scene-accent"></div>
+    <span class="scene-number">Scene 10</span>
+    <div class="scene-content">
+      <div class="scene-label">India's Culture</div>
+      <h2 class="scene-title">The Soul of the Future</h2>
+      <p class="scene-description">
+        India's diverse cultures, traditional festivals, classical arts, regional traditions, languages, temples, mosques, churches, gurudwaras and historic monuments exist naturally alongside futuristic cities. Young Indians celebrate together, wearing both traditional and modern clothing.
+      </p>
+      <div class="scene-quote">
+        "Technology changes how India lives. Culture reminds India who it is."
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SCENE 11: GLOBAL PEACE
+       ============================================================ -->
+  <section class="scene scene--peace" id="scene-10" data-scene-index="10">
+    <div class="scene-bg">
+      <img src="images/scene_11_peace_1786365519394.png" alt="India hosting a global peace summit" loading="lazy">
+    </div>
+    <div class="scene-overlay"></div>
+    <div class="scene-accent"></div>
+    <span class="scene-number">Scene 11</span>
+    <div class="scene-content">
+      <div class="scene-label">Global Peace</div>
+      <h2 class="scene-title">India's Greater Vision</h2>
+      <p class="scene-description">
+        India hosts a futuristic global peace summit where leaders and citizens from different nations come together. Instead of conflict — dialogue, cooperation, climate action, scientific collaboration and humanitarian technology. India becomes a bridge connecting nations.
+      </p>
+      <div class="scene-quote">
+        "Not through power alone, but through trust, knowledge and humanity."
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SCENE 12: FINALE — THE INDIA WE IMAGINE
+       ============================================================ -->
+  <section class="scene scene--finale" id="scene-11" data-scene-index="11">
+    <div class="scene-bg">
+      <img src="images/scene_12_finale_1786365553029.png" alt="Child holding Indian flag looking toward the future" loading="lazy">
+    </div>
+    <div class="scene-overlay"></div>
+    <div class="scene-accent"></div>
+    <span class="scene-number">Scene 12</span>
+    <div class="scene-content">
+      <div class="scene-label">The India We Imagine</div>
+      <h2 class="scene-title">The Future is Ours</h2>
+      <p class="scene-description">
+        Green villages, smart cities, renewable energy, advanced healthcare, world-class education, thriving agriculture, innovation, space exploration, global cooperation — all connected. Millions of ordinary Indians look toward the future. A child holds the Indian flag. The child looks toward the horizon.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FINAL TITLE CARD
+       ============================================================ -->
+  <section class="final-card" id="scene-12" data-scene-index="12">
+    <div class="final-title">VIKSIT BHARAT 2047</div>
+    <div class="final-tagline">"A Future Built by Every Indian."</div>
+    <div class="divider"></div>
+    <div class="final-message">
+      "India's greatest strength is not only what we build,<br>
+      but what we build for humanity."
+    </div>
+    <div class="divider"></div>
+    <p class="scene-description" style="margin-top: 2rem; font-size: 0.85rem; color: #9CA3AF; opacity: 0; transform: translateY(20px); transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.9s;">
+      In 2047, India does not simply become developed.<br>
+      India becomes a force for innovation, sustainability, dignity, peace and human progress.
+    </p>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

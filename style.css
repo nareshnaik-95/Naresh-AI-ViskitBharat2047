@@ -1,0 +1,792 @@
+/* ============================================================
+   VIKSIT BHARAT 2047 — Cinematic Web Presentation
+   Design System & Styles
+   ============================================================ */
+
+/* --- Google Fonts --- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+/* --- CSS Custom Properties (Design Tokens) --- */
+:root {
+  /* Typography */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-heading: 'Outfit', 'Inter', sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+
+  /* Color Journey Tokens */
+  --gold-warm: #D4A853;
+  --gold-light: #F2D27D;
+  --gold-deep: #B8860B;
+  --saffron: #FF6F00;
+  --saffron-glow: #FF9800;
+  --earth-brown: #8B6914;
+  --earth-warm: #A0845C;
+  --tech-blue: #0EA5E9;
+  --tech-cyan: #06B6D4;
+  --tech-teal: #14B8A6;
+  --green-vibrant: #22C55E;
+  --green-deep: #15803D;
+  --green-emerald: #059669;
+  --space-indigo: #312E81;
+  --space-violet: #4C1D95;
+  --space-deep: #0F0A2E;
+  --white-pure: #FFFFFF;
+  --white-soft: #F8F6F0;
+  --black-deep: #0A0A0A;
+  --black-soft: #1A1A1A;
+  --gray-700: #374151;
+  --gray-400: #9CA3AF;
+  --gray-300: #D1D5DB;
+
+  /* Spacing */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.5rem;
+  --space-xl: 4rem;
+  --space-2xl: 6rem;
+  --space-3xl: 8rem;
+
+  /* Transitions */
+  --ease-smooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 300ms;
+  --duration-normal: 600ms;
+  --duration-slow: 1200ms;
+  --duration-dramatic: 2000ms;
+}
+
+/* --- Global Reset & Base --- */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-snap-type: y mandatory;
+  overflow-x: hidden;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--black-deep);
+  color: var(--white-pure);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* --- Cinematic Letterbox Bars --- */
+.letterbox-top,
+.letterbox-bottom {
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: 5vh;
+  background: var(--black-deep);
+  z-index: 100;
+  pointer-events: none;
+}
+
+.letterbox-top {
+  top: 0;
+  background: linear-gradient(to bottom, var(--black-deep) 60%, transparent);
+}
+
+.letterbox-bottom {
+  bottom: 0;
+  background: linear-gradient(to top, var(--black-deep) 60%, transparent);
+}
+
+/* --- Progress Bar --- */
+.progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--saffron), var(--gold-warm), var(--tech-cyan), var(--green-vibrant), var(--space-violet), var(--gold-warm));
+  background-size: 200% 100%;
+  z-index: 200;
+  transition: width 0.3s var(--ease-smooth);
+  box-shadow: 0 0 15px rgba(212, 168, 83, 0.6);
+}
+
+/* --- Scene Navigation Dots --- */
+.scene-nav {
+  position: fixed;
+  right: 2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 150;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  opacity: 0;
+  transition: opacity var(--duration-slow) var(--ease-smooth);
+}
+
+.scene-nav.visible {
+  opacity: 1;
+}
+
+.scene-nav-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  background: transparent;
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-smooth);
+  position: relative;
+}
+
+.scene-nav-dot:hover {
+  border-color: var(--gold-warm);
+  transform: scale(1.3);
+}
+
+.scene-nav-dot.active {
+  background: var(--gold-warm);
+  border-color: var(--gold-warm);
+  transform: scale(1.4);
+  box-shadow: 0 0 10px rgba(212, 168, 83, 0.5);
+}
+
+.scene-nav-dot .tooltip {
+  position: absolute;
+  right: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  font-size: 0.7rem;
+  font-family: var(--font-heading);
+  color: var(--gold-warm);
+  background: rgba(0, 0, 0, 0.8);
+  padding: 4px 10px;
+  border-radius: 4px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-fast) var(--ease-smooth);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.scene-nav-dot:hover .tooltip {
+  opacity: 1;
+}
+
+/* --- Scene Section Base --- */
+.scene {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  scroll-snap-align: start;
+}
+
+/* --- Scene Background Image --- */
+.scene-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.scene-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform var(--duration-dramatic) var(--ease-cinematic);
+}
+
+.scene:hover .scene-bg img {
+  transform: scale(1.03);
+}
+
+/* --- Scene Overlay Gradients (per-scene color journey) --- */
+.scene-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+/* Scene 1 & 2: Warm Golden */
+.scene--opening .scene-overlay {
+  background: linear-gradient(
+    to bottom,
+    rgba(10, 10, 10, 0.3) 0%,
+    rgba(139, 105, 20, 0.15) 30%,
+    rgba(10, 10, 10, 0.5) 70%,
+    rgba(10, 10, 10, 0.85) 100%
+  );
+}
+
+.scene--transformation .scene-overlay {
+  background: linear-gradient(
+    135deg,
+    rgba(184, 134, 11, 0.25) 0%,
+    rgba(10, 10, 10, 0.4) 50%,
+    rgba(14, 165, 233, 0.15) 100%
+  ),
+  linear-gradient(to bottom, transparent 0%, rgba(10, 10, 10, 0.8) 100%);
+}
+
+/* Scene 3: Cool Tech */
+.scene--technology .scene-overlay {
+  background: linear-gradient(
+    to bottom,
+    rgba(10, 10, 10, 0.35) 0%,
+    rgba(14, 165, 233, 0.1) 40%,
+    rgba(10, 10, 10, 0.6) 70%,
+    rgba(10, 10, 10, 0.9) 100%
+  );
+}
+
+/* Scene 4: Healthcare – warm/cool mix */
+.scene--healthcare .scene-overlay {
+  background: linear-gradient(
+    to bottom,
+    rgba(10, 10, 10, 0.3) 0%,
+    rgba(6, 182, 212, 0.1) 40%,
+    rgba(10, 10, 10, 0.65) 70%,
+    rgba(10, 10, 10, 0.9) 100%
+  );
+}
+
+/* Scene 5: Education – warm inspiring */
+.scene--education .scene-overlay {
+  background: linear-gradient(
+    to bottom,
+    rgba(10, 10, 10, 0.3) 0%,
+    rgba(255, 152, 0, 0.08) 40%,
+    rgba(10, 10, 10, 0.6) 70%,
+    rgba(10, 10, 10, 0.9) 100%
+  );
+}
+
+/* Scene 6: Agriculture – earthy golden green */
+.scene--agriculture .scene-overlay {
+  background: linear-gradient(
+    to bottom,
+    rgba(10, 10, 10, 0.25) 0%,
+    rgba(34, 197, 94, 0.08) 30%,
+    rgba(184, 134, 11, 0.1) 50%,
+    rgba(10, 10, 10, 0.7) 70%,
+    rgba(10, 10, 10, 0.9) 100%
+  );
+}
+
+/* Scene 7: Green India */
+.scene--green .scene-overlay {
+  background: linear-gradient(
+    to bottom,
+    rgba(10, 10, 10, 0.3) 0%,
+    rgba(5, 150, 105, 0.12) 40%,
+    rgba(10, 10, 10, 0.6) 70%,
+    rgba(10, 10, 10, 0.9) 100%
+  );
+}
+
+/* Scene 8: Space – deep indigo */
+.scene--space .scene-overlay {
+  background: linear-gradient(
+    to bottom,
+    rgba(15, 10, 46, 0.4) 0%,
+    rgba(76, 29, 149, 0.15) 40%,
+    rgba(15, 10, 46, 0.7) 70%,
+    rgba(10, 10, 10, 0.95) 100%
+  );
+}
+
+/* Scene 9: Economy – warm optimistic */
+.scene--economy .scene-overlay {
+  background: linear-gradient(
+    to bottom,
+    rgba(10, 10, 10, 0.35) 0%,
+    rgba(212, 168, 83, 0.1) 40%,
+    rgba(10, 10, 10, 0.65) 70%,
+    rgba(10, 10, 10, 0.9) 100%
+  );
+}
+
+/* Scene 10: Culture – vibrant warm */
+.scene--culture .scene-overlay {
+  background: linear-gradient(
+    to bottom,
+    rgba(10, 10, 10, 0.2) 0%,
+    rgba(255, 111, 0, 0.08) 30%,
+    rgba(212, 168, 83, 0.08) 50%,
+    rgba(10, 10, 10, 0.65) 70%,
+    rgba(10, 10, 10, 0.9) 100%
+  );
+}
+
+/* Scene 11: Peace – dignified amber/blue */
+.scene--peace .scene-overlay {
+  background: linear-gradient(
+    to bottom,
+    rgba(10, 10, 10, 0.35) 0%,
+    rgba(14, 165, 233, 0.08) 40%,
+    rgba(212, 168, 83, 0.06) 50%,
+    rgba(10, 10, 10, 0.7) 70%,
+    rgba(10, 10, 10, 0.9) 100%
+  );
+}
+
+/* Scene 12: Finale – golden warm */
+.scene--finale .scene-overlay {
+  background: linear-gradient(
+    to bottom,
+    rgba(10, 10, 10, 0.2) 0%,
+    rgba(184, 134, 11, 0.12) 30%,
+    rgba(255, 111, 0, 0.08) 50%,
+    rgba(10, 10, 10, 0.5) 70%,
+    rgba(10, 10, 10, 0.85) 100%
+  );
+}
+
+/* --- Scene Content --- */
+.scene-content {
+  position: relative;
+  z-index: 3;
+  max-width: 900px;
+  padding: var(--space-lg) var(--space-lg);
+  text-align: center;
+}
+
+.scene-label {
+  font-family: var(--font-heading);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold-warm);
+  margin-bottom: var(--space-sm);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all var(--duration-slow) var(--ease-cinematic);
+}
+
+.scene-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.8rem);
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: var(--space-md);
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all var(--duration-slow) var(--ease-cinematic) 0.15s;
+  text-shadow: 0 2px 40px rgba(0, 0, 0, 0.5);
+}
+
+.scene-description {
+  font-family: var(--font-body);
+  font-size: clamp(0.95rem, 1.5vw, 1.15rem);
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--gray-300);
+  max-width: 700px;
+  margin: 0 auto;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all var(--duration-slow) var(--ease-cinematic) 0.3s;
+}
+
+.scene-quote {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1rem, 1.8vw, 1.3rem);
+  color: var(--gold-light);
+  margin-top: var(--space-lg);
+  padding: var(--space-sm) var(--space-lg);
+  border-left: 2px solid var(--gold-warm);
+  text-align: left;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all var(--duration-slow) var(--ease-cinematic) 0.45s;
+}
+
+/* --- Animate In --- */
+.scene.in-view .scene-label,
+.scene.in-view .scene-title,
+.scene.in-view .scene-description,
+.scene.in-view .scene-quote {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* --- Title Screen (Opening) --- */
+.title-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.title-screen .main-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 7vw, 5.5rem);
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--gold-light) 0%, var(--saffron-glow) 50%, var(--gold-warm) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.1;
+  margin-bottom: var(--space-sm);
+  text-shadow: none;
+  opacity: 0;
+  transform: translateY(40px) scale(0.95);
+  transition: all var(--duration-dramatic) var(--ease-cinematic);
+}
+
+.title-screen .subtitle {
+  font-family: var(--font-heading);
+  font-size: clamp(0.9rem, 2vw, 1.4rem);
+  font-weight: 300;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gray-300);
+  margin-bottom: var(--space-xl);
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all var(--duration-slow) var(--ease-cinematic) 0.4s;
+}
+
+.title-screen .scroll-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  transition: all var(--duration-slow) var(--ease-cinematic) 0.8s;
+}
+
+.title-screen .scroll-indicator span {
+  font-family: var(--font-heading);
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gray-400);
+}
+
+.scroll-arrow {
+  width: 20px;
+  height: 20px;
+  border-right: 1.5px solid var(--gold-warm);
+  border-bottom: 1.5px solid var(--gold-warm);
+  transform: rotate(45deg);
+  animation: scrollBounce 2s var(--ease-smooth) infinite;
+}
+
+@keyframes scrollBounce {
+  0%, 100% { transform: rotate(45deg) translateY(0); opacity: 0.4; }
+  50% { transform: rotate(45deg) translateY(8px); opacity: 1; }
+}
+
+.scene.in-view .main-title {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.scene.in-view .subtitle,
+.scene.in-view .scroll-indicator {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* --- Final Title Card --- */
+.final-card {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: var(--black-deep);
+  scroll-snap-align: start;
+  position: relative;
+  overflow: hidden;
+}
+
+.final-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(212, 168, 83, 0.06) 0%, transparent 70%);
+}
+
+.final-card .final-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--gold-light), var(--saffron-glow), var(--gold-warm));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: var(--space-lg);
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all var(--duration-dramatic) var(--ease-cinematic);
+  position: relative;
+  z-index: 1;
+}
+
+.final-card .final-tagline {
+  font-family: var(--font-heading);
+  font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+  font-weight: 400;
+  color: var(--white-soft);
+  margin-bottom: var(--space-md);
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all var(--duration-slow) var(--ease-cinematic) 0.3s;
+  position: relative;
+  z-index: 1;
+}
+
+.final-card .final-message {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(0.9rem, 1.5vw, 1.15rem);
+  color: var(--gold-warm);
+  max-width: 650px;
+  line-height: 1.8;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all var(--duration-slow) var(--ease-cinematic) 0.6s;
+  position: relative;
+  z-index: 1;
+}
+
+.final-card .divider {
+  width: 60px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-warm), transparent);
+  margin: var(--space-lg) auto;
+  opacity: 0;
+  transition: opacity var(--duration-slow) var(--ease-cinematic) 0.5s;
+  position: relative;
+  z-index: 1;
+}
+
+.final-card.in-view .final-title,
+.final-card.in-view .final-tagline,
+.final-card.in-view .final-message {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.final-card.in-view .divider {
+  opacity: 1;
+}
+
+/* --- Particle Canvas --- */
+#particles {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.4;
+}
+
+/* --- Scene Number Badge --- */
+.scene-number {
+  position: absolute;
+  top: 8vh;
+  left: var(--space-lg);
+  font-family: var(--font-heading);
+  font-size: 0.6rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.2);
+  z-index: 5;
+  writing-mode: vertical-lr;
+  transform: rotate(180deg);
+}
+
+/* --- Glassmorphism Card (optional for some scenes) --- */
+.glass-card {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+  padding: var(--space-lg) var(--space-xl);
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+  html {
+    scroll-snap-type: y proximity;
+  }
+
+  .scene-content {
+    padding: var(--space-md) var(--space-sm);
+  }
+
+  .scene-nav {
+    right: 0.8rem;
+    gap: 8px;
+  }
+
+  .scene-nav-dot {
+    width: 7px;
+    height: 7px;
+  }
+
+  .scene-nav-dot .tooltip {
+    display: none;
+  }
+
+  .scene-number {
+    display: none;
+  }
+
+  .scene-quote {
+    padding: var(--space-xs) var(--space-sm);
+  }
+
+  .letterbox-top,
+  .letterbox-bottom {
+    height: 3vh;
+  }
+}
+
+@media (max-width: 480px) {
+  .scene-nav {
+    display: none;
+  }
+
+  .scene-content {
+    padding: var(--space-sm) var(--space-xs);
+  }
+}
+
+/* --- Preloader --- */
+.preloader {
+  position: fixed;
+  inset: 0;
+  background: var(--black-deep);
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 1s var(--ease-cinematic), visibility 1s;
+}
+
+.preloader.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.preloader-text {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 3vw, 2rem);
+  background: linear-gradient(135deg, var(--gold-light), var(--saffron-glow));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: var(--space-md);
+  animation: preloaderPulse 1.5s ease-in-out infinite;
+}
+
+.preloader-bar {
+  width: 200px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.preloader-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--gold-warm), var(--saffron-glow));
+  border-radius: 2px;
+  transition: width 0.3s var(--ease-smooth);
+}
+
+@keyframes preloaderPulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+/* --- Smooth color-themed accent line per scene --- */
+.scene-accent {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 5;
+  opacity: 0;
+  transition: opacity var(--duration-slow) var(--ease-smooth);
+}
+
+.scene.in-view .scene-accent {
+  opacity: 0.6;
+}
+
+.scene--opening .scene-accent,
+.scene--transformation .scene-accent {
+  background: linear-gradient(90deg, transparent, var(--gold-warm), transparent);
+}
+
+.scene--technology .scene-accent,
+.scene--healthcare .scene-accent {
+  background: linear-gradient(90deg, transparent, var(--tech-cyan), transparent);
+}
+
+.scene--education .scene-accent {
+  background: linear-gradient(90deg, transparent, var(--saffron-glow), transparent);
+}
+
+.scene--agriculture .scene-accent,
+.scene--green .scene-accent {
+  background: linear-gradient(90deg, transparent, var(--green-vibrant), transparent);
+}
+
+.scene--space .scene-accent {
+  background: linear-gradient(90deg, transparent, var(--space-violet), transparent);
+}
+
+.scene--economy .scene-accent {
+  background: linear-gradient(90deg, transparent, var(--gold-warm), transparent);
+}
+
+.scene--culture .scene-accent {
+  background: linear-gradient(90deg, transparent, var(--saffron), transparent);
+}
+
+.scene--peace .scene-accent {
+  background: linear-gradient(90deg, transparent, var(--tech-blue), transparent);
+}
+
+.scene--finale .scene-accent {
+  background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+}
+
+/* --- Scene title accent colors --- */
+.scene--opening .scene-title { color: var(--white-pure); }
+.scene--transformation .scene-title { color: var(--white-pure); }
+.scene--technology .scene-title { color: #E0F7FA; }
+.scene--healthcare .scene-title { color: #E0F7FA; }
+.scene--education .scene-title { color: var(--white-soft); }
+.scene--agriculture .scene-title { color: #F1F8E9; }
+.scene--green .scene-title { color: #E8F5E9; }
+.scene--space .scene-title { color: #EDE7F6; }
+.scene--economy .scene-title { color: var(--white-soft); }
+.scene--culture .scene-title { color: #FFF3E0; }
+.scene--peace .scene-title { color: #E3F2FD; }
+.scene--finale .scene-title { color: var(--white-pure); }
